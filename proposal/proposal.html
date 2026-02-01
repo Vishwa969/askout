@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    height:100vh;
+    background:linear-gradient(120deg,#0b026a,#3f0e01);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+    font-family:Segoe UI;
+}
+
+#box{
+    background:rgba(228, 76, 76, 0.2);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    width:80%;
+    max-width:600px;
+}
+
+button{
+    margin:15px;
+    font-size:20px;
+    border-radius:40px;
+}
+
+.sad{
+    background: #011a34 !important;
+}
+
+.love{
+    background: linear-gradient(135deg,#bd1e0287,#bd0350) !important;
+}
+</style>
+</head>
+<body>
+
+<div id="box">
+    <h2 id="typing"></h2>
+    <div id="buttons" style="display:none;">
+        <button id="yes" class="btn btn-success">Yes 💖</button>
+        <button id="no" class="btn btn-danger position-absolute">No 😜</button>
+    </div>
+</div>
+
+<script>
+// Typing effect
+const text="From the moment you came into my life, everything became more meaningfull... Will you be my besfriend forever?";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,50);
+    }else{
+        document.getElementById("buttons").style.display="block";
+    }
+}
+type();
+
+// No button runs away
+const noBtn=document.getElementById("no");
+noBtn.onmouseover=()=>{
+    noBtn.style.top=Math.random()*80+"vh";
+    noBtn.style.left=Math.random()*80+"vw";
+}
+
+// If NO somehow clicked
+noBtn.onclick=()=>{
+    document.body.className="sad";
+    document.getElementById("typing").innerHTML="You broke my heart 💔😭";
+}
+
+// YES clicked
+document.getElementById("yes").onclick=()=>{
+    document.body.className="love";
+    document.getElementById("typing").innerHTML="Yayyyy!!! Let's Start Our Gossip Now...!!!❤️✨";
+    document.getElementById("buttons").style.display="none";
+}
+</script>
+
+</body>
+</html>
